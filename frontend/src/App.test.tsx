@@ -70,6 +70,9 @@ describe("App", () => {
     expect(screen.getByRole("link", { name: "Knowledge Base" })).toHaveAttribute("href", "/knowledge-base");
     expect(screen.getByRole("link", { name: "파티관리" })).toHaveAttribute("href", "/party-management");
     expect(screen.getByRole("link", { name: "로그분석" })).toHaveAttribute("href", "/log-analysis");
+    expect(usePartyStore.getState().fetchPartyStore).not.toHaveBeenCalled();
+    expect(useCharacterStore.getState().fetchCharacterStore).not.toHaveBeenCalled();
+    expect(useDungeonStore.getState().fetchDungeonStore).not.toHaveBeenCalled();
   });
 
   it("opens a page from its direct URL and updates the URL through navigation", async () => {

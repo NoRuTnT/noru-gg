@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import type React from "react"
 import { useState, useCallback } from "react"
@@ -56,9 +56,7 @@ export function CharacterList() {
             try {
                 const results = await getCharacterList(searchTerm)
                 setSearchResults(results || [])
-                console.log("리스트검색:", results)
                 setIsSearchModalOpen(true)
-                console.log("isSearchModalOpen 상태:", isSearchModalOpen);
 
             } catch (error) {
                 console.error("Error searching character:", error)
@@ -74,16 +72,11 @@ export function CharacterList() {
         try {
             const existingCharacter = await getCharacterSpringApi(characterName);
             const characterInfo = await getCharacterInfo(serverId, characterId) || {};
-            console.log("게임 서버에서 가져온 데이터:", characterInfo);
 
             if (existingCharacter) {
-                console.log("캐릭터가 이미 존재합니다. 업데이트를 진행합니다.");
                 await updateCharacterStore(characterInfo);
-                console.log("캐릭터 정보가 업데이트되었습니다.");
             } else {
-                console.log("캐릭터가 존재하지 않습니다. 새로 추가합니다.");
                 await addCharacterStore(characterInfo);
-                console.log("새 캐릭터가 추가되었습니다.");
             }
 
             setIsSearchModalOpen(false)

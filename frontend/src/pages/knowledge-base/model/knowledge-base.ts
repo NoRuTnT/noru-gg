@@ -1,6 +1,6 @@
 ﻿export interface KnowledgeBaseArticle {
   id: string;
-  category: "Networking" | "Storage" | "Database" | "Container" | "DevOps" | "Data" | "Observability" | "Backend";
+  category: "Compute" | "Networking" | "Security" | "Storage" | "Database" | "Container" | "DevOps" | "Data" | "Observability" | "Backend";
   title: string;
   description: string;
   keywords: string[];
@@ -14,7 +14,15 @@ export interface ScpServiceContext {
   referenceUrl: string;
 }
 
-export const knowledgeCategories = ["Networking", "Storage", "Database", "Container", "DevOps", "Data", "Observability", "Backend"] as const;
+export const knowledgeExperienceLinks: Record<string, { title: string; url: string; description: string }> = {
+  backup: {
+    title: "Agent 방식 Virtual Server 백업 구성 실습",
+    url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformStorage-%EC%8B%A4%EC%8A%B5-Agent-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C-Virtual-Server-%EB%B0%B1%EC%97%85-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0",
+    description: "SCP Backup에서 Agent를 이용해 Virtual Server 백업을 구성한 실습 경험입니다.",
+  },
+};
+
+export const knowledgeCategories = ["Compute", "Networking", "Security", "Storage", "Database", "Container", "DevOps", "Data", "Observability", "Backend"] as const;
 
 interface ArticleDetail {
   overviewBullets: string[];
@@ -307,6 +315,23 @@ const article = (id: string, category: KnowledgeBaseArticle["category"], title: 
 };
 
 export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
+  article("virtual-server", "Compute", "Virtual Server", "가상화된 CPU와 메모리 등 컴퓨팅 자원을 제공하는 클라우드 서버입니다.", ["Virtual Server", "VM", "가상 서버", "SCP"], "웹·애플리케이션 서버 등 워크로드에 맞는 가상 서버와 운영체제를 구성합니다.", ["워크로드의 CPU·메모리 요구사항에 맞춰 서버 유형을 선택합니다.", "Subnet, Security Group, 스토리지와 백업 정책을 함께 구성합니다.", "운영체제의 보안 업데이트와 자원 사용량을 지속적으로 관리합니다."]),
+  article("gpu-server", "Compute", "GPU Server (Accelerated Server)", "GPU 등 가속기를 활용하는 고성능 가상 컴퓨팅 서버입니다. SCP의 현재 상품 안내에서는 Accelerated Server라는 이름도 사용합니다.", ["GPU Server", "Accelerated Server", "GPU", "NPU", "AI"], "AI 모델 학습·추론이나 대규모 병렬 연산에 필요한 가속 컴퓨팅 환경을 구성합니다.", ["워크로드에 맞는 가속기 종류와 메모리, 드라이버 및 소프트웨어 호환성을 확인합니다.", "실무 경험: GPU 자원은 콘솔에서 즉시 생성해 사용할 수 있는 경우만 있는 것은 아니며, 사용을 위해 자원 확보와 생성 가능 여부를 사전에 협의한 경험이 있습니다.", "리전·사양별 가용 자원과 제공 절차는 사용 전에 확인합니다."]),
+  article("bare-metal-server", "Compute", "Bare Metal Server", "가상화 계층 없이 물리 서버의 컴퓨팅 자원을 독립적으로 제공하는 서비스입니다.", ["Bare Metal Server", "Baremetal", "물리 서버", "전용 서버"], "물리 자원 분리 또는 높은 컴퓨팅 성능이 필요한 워크로드를 운영합니다.", ["운영체제, 네트워크, 추가 스토리지와 서버 사양을 함께 검토합니다.", "실무 경험: Bare Metal 자원은 콘솔에서 즉시 생성해 사용할 수 있는 경우만 있는 것은 아니며, 사용을 위해 자원 확보와 생성 가능 여부를 사전에 협의한 경험이 있습니다.", "제공 리전과 사양, 실제 할당 절차를 미리 확인합니다."]),
+  article("ddos-protection", "Security", "DDoS Protection", "대량의 네트워크 트래픽 공격을 탐지하고 차단해 서비스 가용성을 보호하는 보안 상품입니다.", ["DDoS", "디도스 탐지", "가용성"], "대량 유입 트래픽으로 인한 서비스 장애를 완화합니다.", ["공격 탐지 알림과 이벤트 보고서를 확인합니다.", "정상 트래픽에 영향을 주지 않도록 탐지 결과를 분석합니다."]),
+  article("ips", "Security", "IPS", "네트워크 트래픽에서 알려진 침입 및 공격 패턴을 탐지하고 대응하는 침입방지 서비스입니다.", ["IPS", "침입 탐지", "침입 방지"], "서버와 애플리케이션을 향한 악성 트래픽을 감시합니다.", ["탐지 이벤트와 원본 로그를 분석합니다.", "차단 정책과 오탐 여부를 함께 점검합니다."]),
+  article("waf", "Security", "WAF", "HTTP·HTTPS 웹 요청에서 웹 취약점을 노리는 공격을 탐지하고 대응하는 웹 방화벽입니다.", ["WAF", "SQL Injection", "XSS"], "웹 애플리케이션 앞에서 인젝션, XSS 등 웹 공격을 식별합니다.", ["웹 요청을 보호하는 WAF와 네트워크 경계 방화벽의 역할을 구분합니다.", "탐지 정책 변경 후 정상 요청에 대한 영향을 확인합니다."]),
+  article("secured-firewall", "Security", "Secured Firewall", "클라우드 네트워크 경계에서 트래픽 접근을 제어하는 보안 서비스입니다.", ["Secured Firewall", "방화벽", "접근 제어"], "네트워크 흐름에 필요한 허용 정책을 적용합니다.", ["출발지, 목적지, 포트와 프로토콜을 최소한으로 허용합니다.", "실무 경험: kr-south 리전에서 통신을 위해 기술지원을 통한 방화벽 정책 해제가 필요한 사례가 있었습니다. 실제 절차는 구성과 정책에 따라 확인합니다."]),
+  article("secured-vpn", "Security", "Secured VPN", "고객 네트워크와 Samsung Cloud Platform을 암호화된 가상 네트워크로 연결하는 보안 상품입니다.", ["Secured VPN", "암호화", "원격 연결"], "외부 네트워크에서 클라우드 환경에 안전하게 연결합니다.", ["접근 대상과 사용자의 권한을 최소화합니다.", "연결 정책과 라우팅, 방화벽 허용 여부를 함께 확인합니다."]),
+  article("certificate-manager", "Security", "Certificate Manager", "SSL/TLS 인증서를 등록하고 통합 관리하는 서비스입니다.", ["인증서", "TLS", "SSL"], "서비스의 암호화 통신에 사용할 인증서를 관리합니다.", ["만료일과 갱신 절차를 관리합니다.", "인증서에 연결된 서비스의 교체 영향을 확인합니다."]),
+  article("key-management", "Security", "Key Management Service", "암호화 키를 생성하고 안전하게 관리하는 서비스입니다.", ["KMS", "암호화 키"], "데이터 암호화에 필요한 키의 접근과 수명 주기를 관리합니다.", ["키 사용 권한을 최소화하고 접근을 감사합니다.", "키 교체와 복구 정책을 마련합니다."]),
+  article("secrets-manager", "Security", "Secrets Manager", "민감한 정보를 암호화해 관리하는 서비스입니다.", ["Secrets Manager", "비밀 정보"], "애플리케이션의 자격 증명 등 민감한 정보를 관리합니다.", ["소스 코드에 비밀 값을 저장하지 않습니다.", "접근 권한과 교체 주기를 관리합니다."]),
+  article("secret-vault", "Security", "Secret Vault", "토큰 기반 임시 키 발급과 비밀 정보의 수명 주기를 관리하는 서비스입니다.", ["Secret Vault", "임시 키", "토큰"], "임시 자격 증명과 비밀 정보의 수명 주기를 관리합니다.", ["토큰의 유효 기간과 권한을 제한합니다.", "발급 및 사용 이력을 확인합니다."]),
+  article("singleid", "Security", "SingleID", "하이브리드 환경의 사용자 식별과 접근 관리를 지원하는 서비스입니다.", ["SingleID", "IAM", "접근 관리"], "사용자 계정과 접근 관리를 통합합니다.", ["사용자별 최소 권한을 적용합니다.", "계정 생성과 회수 절차를 관리합니다."]),
+  article("config-inspection", "Security", "Config Inspection", "클라우드 콘솔의 보안 설정 취약점을 진단하는 서비스입니다.", ["Config Inspection", "설정 점검"], "클라우드 구성의 보안 설정을 점검합니다.", ["진단 결과의 위험도와 조치 우선순위를 확인합니다.", "설정 변경 후 재점검합니다."]),
+  article("log-transmission", "Security", "Log Transmission", "보안 이벤트 로그를 수집하고 전달하는 서비스입니다.", ["Log Transmission", "보안 로그"], "보안 이벤트를 중앙에서 분석할 수 있도록 로그를 전달합니다.", ["전달 대상과 보존 기간을 점검합니다.", "로그의 민감 정보와 접근 권한을 관리합니다."]),
+  article("fpms", "Security", "FPMS", "방화벽 정책 관리와 운영 자동화를 지원하는 서비스입니다.", ["FPMS", "방화벽 정책"], "방화벽 정책의 운영과 관리를 체계화합니다.", ["정책 변경 승인과 이력을 관리합니다.", "불필요한 허용 규칙을 주기적으로 점검합니다."]),
+  article("endpoint-security-suite", "Security", "Endpoint Security Suite", "클라우드 기반 엔드포인트 보안 통합 관리 서비스입니다.", ["Endpoint Security", "단말 보안"], "단말 보안 상태를 통합 관리합니다.", ["보호 대상 단말과 정책 적용 상태를 확인합니다.", "보안 이벤트에 대한 대응 절차를 마련합니다."]),
   article("vpc", "Networking", "VPC", "클라우드 안에 독립된 가상 네트워크 공간을 구성하는 기반 서비스입니다.", ["VPC", "Subnet", "Internet Gateway", "NAT Gateway", "VPC Peering", "VPC Endpoint", "Transit Gateway"], "IP 대역과 Subnet, 라우팅을 분리해 서비스의 네트워크 경계를 정의합니다.", ["Public·Private Subnet을 분리해 외부 노출과 내부 처리를 구분합니다.", "Internet Gateway와 NAT Gateway의 진입·송신 경로를 명확히 합니다.", "Peering·Endpoint·Transit Gateway는 연결 대상과 확장성을 기준으로 선택합니다."]),
   article("subnet", "Networking", "Subnet", "VPC의 IP 주소 범위를 기능과 보안 경계에 따라 더 작은 네트워크로 나누는 단위입니다.", ["Subnet", "CIDR", "Public Subnet", "Private Subnet"], "웹 서버, 애플리케이션 서버, 데이터베이스처럼 서로 다른 역할의 자원을 별도 Subnet에 배치하고, 각 Subnet에 필요한 라우팅과 접근 정책을 연결합니다.", ["서비스 역할별로 CIDR 대역을 미리 계획해 주소 충돌과 확장 문제를 줄입니다.", "Public Subnet은 외부 진입이 필요한 자원에만 사용하고, DB 같은 내부 자원은 Private Subnet에 둡니다.", "Subnet만으로 접근이 허용되는 것은 아니므로 라우팅·Security Group·Firewall을 함께 확인합니다."], "vpc"),
   article("internet-gateway", "Networking", "Internet Gateway", "VPC의 자원이 인터넷과 통신할 수 있게 연결하는 네트워크 출입구입니다.", ["Internet Gateway", "IG", "Public IP", "Route Table"], "외부 사용자가 접근하는 웹 서비스나 공인 IP가 필요한 자원의 인터넷 경로를 구성할 때 사용합니다. 연결 이후에도 어느 Subnet에서 어떤 트래픽을 허용할지는 라우팅과 보안 정책으로 별도 제어합니다.", ["Internet Gateway를 연결했다고 모든 서버가 공개되는 것은 아니며 공인 IP, 라우팅, 보안 규칙이 함께 충족되어야 합니다.", "공개가 필요한 Load Balancer와 웹 계층만 외부 경로에 두고, DB와 내부 서비스는 Private Subnet에 유지합니다.", "인바운드 정책은 필요한 포트와 출발지만 허용하는 최소 권한 원칙으로 작성합니다."], "vpc"),
@@ -322,13 +347,14 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
   article("block-storage", "Storage", "Block Storage", "서버에 연결하는 디스크 형태의 스토리지로 대규모 데이터 처리와 DB 워크로드에 적합합니다.", ["Block Storage", "Volume", "Database Workload"], "서버의 영속 데이터와 데이터베이스 파일을 저장하는 블록 단위 스토리지입니다.", ["성능·용량 요구사항에 맞는 볼륨 구성을 선택합니다.", "스냅샷·백업과 복구 절차를 함께 점검합니다."]),
   article("file-storage", "Storage", "File Storage", "네트워크를 통해 여러 클라이언트가 파일을 공유할 수 있는 스토리지입니다.", ["File Storage", "Shared File System", "NFS"], "여러 서버가 공통 파일을 읽고 써야 하는 워크로드에 사용합니다.", ["접근 권한과 마운트 대상 서버를 관리합니다.", "동시 접근 시 파일 잠금과 성능 특성을 고려합니다."]),
   article("object-storage", "Storage", "Object Storage", "대용량 객체를 저장하고 제공하는 S3 호환 방식의 스토리지입니다.", ["Object Storage", "S3 Compatible", "Bucket", "Object"], "정적 파일, 로그, 백업 산출물 등 대용량 객체 데이터를 보관합니다.", ["Bucket 정책과 접근 키의 권한을 분리합니다.", "보관 주기와 삭제 정책을 명확히 관리합니다."]),
-  article("backup", "Storage", "Backup & Restore", "데이터를 백업하고 복구하는 정책과 실제 복원 검증을 다루는 문서입니다.", ["Backup", "Restore", "Retention", "Recovery"], "서비스와 데이터베이스의 장애·실수·손상 이후 복구 가능한 상태를 만듭니다.", ["보존 주기와 복구 책임자를 명확히 합니다.", "정기적인 Restore 테스트로 데이터 정합성과 연결 상태를 검증합니다."]),
+  article("backup", "Storage", "Backup", "데이터를 백업하고 복구하는 정책과 실제 복원 검증을 다루는 문서입니다.", ["Backup", "Restore", "Retention", "Recovery", "Agent"], "서비스와 데이터베이스의 장애·실수·손상 이후 복구 가능한 상태를 만듭니다.", ["보존 주기와 복구 책임자를 명확히 합니다.", "정기적인 Restore 테스트로 데이터 정합성과 연결 상태를 검증합니다."]),
 
   article("mysql", "Database", "MySQL", "서비스의 트랜잭션 데이터를 정합성 있게 처리하기 위한 관계형 데이터베이스입니다.", ["MySQL", "Replica", "Active-Standby", "HA", "DR"], "사용자·도메인·업무 데이터처럼 일관된 쓰기와 조회가 필요한 서비스 데이터에 사용합니다.", ["Replica와 Active-Standby의 역할과 전환 절차를 명확히 합니다.", "RTO·RPO 기준으로 백업, 복제, 복구 전략을 수립합니다."]),
   article("redis", "Database", "Redis", "빠른 조회와 임시 상태 관리가 필요한 데이터에 사용하는 인메모리 기반 저장소입니다.", ["Redis", "CacheStore", "TTL", "Cache"], "캐시, 세션, 인증 토큰, 짧은 수명의 상태 데이터를 빠르게 처리합니다.", ["TTL을 설정해 만료 데이터가 축적되지 않도록 합니다.", "장애 시 원본 DB를 통해 동작할 수 있는 캐시 전략을 설계합니다."]),
   article("clickhouse", "Database", "ClickHouse", "대량 로그 적재와 분석 쿼리에 적합한 컬럼 기반 데이터베이스입니다.", ["ClickHouse", "Columnar Database", "Analytics", "Kafka Connect"], "서비스 로그와 분석 데이터를 저장하고 빠르게 조회하는 역할을 맡습니다.", ["트랜잭션 DB와 분리해 각 저장소의 성능 특성을 활용합니다.", "적재 과정의 변환 책임과 보관 주기를 함께 설계합니다."]),
 
   article("kubernetes", "Container", "Kubernetes", "컨테이너화된 애플리케이션을 선언적으로 배포하고 운영하기 위한 오케스트레이션 환경입니다.", ["Kubernetes", "Kubernetes Engine", "YAML", "LoadBalancer"], "클러스터, 워크로드, Service를 YAML로 정의해 운영합니다.", ["Deployment와 Service의 책임을 구분합니다.", "LoadBalancer 노출 시 보안 그룹·포트·헬스 체크를 함께 확인합니다."]),
+  article("container-registry", "Container", "Container Registry", "컨테이너 이미지와 OCI 표준 아티팩트를 저장하고 관리·공유하는 서비스입니다.", ["Container Registry", "SCR", "컨테이너 이미지", "OpenAPI", "Docker"], "CI/CD에서 이미지를 저장하고 Kubernetes 등 실행 환경으로 배포합니다.", ["Registry와 Repository 접근 권한을 최소화하고 이미지 취약점 점검 및 태그 관리 정책을 적용합니다.", "실무 경험: south 리전에서 Container Registry OpenAPI를 사용하기 위해 기술지원을 통해 방화벽 정책 해제가 필요했던 사례가 있습니다.", "실제 허용 대상과 절차는 리전과 연결 환경에 따라 기술지원에 확인합니다."]),
 
   article("terraform", "DevOps", "Terraform", "클라우드 인프라를 코드로 정의하고 재현 가능하게 구성하는 IaC 도구입니다.", ["Terraform", "Terraform Registry", "Samsung Cloud Platform Provider", "IaC"], "Provider와 리소스 정의를 이용해 Samsung Cloud Platform 자원을 선언형으로 관리합니다.", ["환경별 변수와 공통 모듈을 분리합니다.", "Plan 결과를 검토한 뒤 변경을 적용합니다."]),
   article("ansible", "DevOps", "Ansible", "서버 내부 설정과 반복 작업을 자동화하는 구성 관리 도구입니다.", ["Ansible", "Playbook", "Configuration Management"], "여러 서버에 동일한 설정과 작업 절차를 일관되게 적용합니다.", ["Playbook을 멱등적으로 작성해 반복 실행의 안전성을 확보합니다.", "인벤토리와 민감한 변수는 분리해 관리합니다."]),
@@ -341,6 +367,7 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
   article("kafka-connect", "Data", "Kafka Connect", "Kafka와 외부 시스템 사이의 데이터 이동을 표준화하는 커넥터 프레임워크입니다.", ["Kafka Connect", "Source Connector", "Sink Connector", "Data Pipeline"], "Source·Sink Connector로 데이터 수집과 적재를 구성합니다.", ["변환 책임을 Sink 단계와 저장소 사이에 명확히 나눕니다.", "실패 재시도와 데이터 형식 변경에 대한 정책을 관리합니다."]),
   article("fastapi", "Data", "FastAPI", "Python 기반 비동기 API를 빠르게 구성하기 위한 웹 프레임워크입니다.", ["FastAPI", "Python", "Async", "API"], "모델 서빙과 데이터 처리 API처럼 비동기 요청 처리가 필요한 기능에 사용합니다.", ["입력·출력 스키마를 명확히 정의합니다.", "긴 작업은 요청 처리와 분리해 비동기 흐름으로 구성합니다."]),
 
+  article("service-watch", "Observability", "ServiceWatch", "Samsung Cloud Platform 자원의 메트릭, 로그와 이벤트를 수집하고 모니터링하는 서비스입니다.", ["ServiceWatch", "Service Watch", "SCP", "모니터링", "메트릭", "로그", "알림"], "자원 성능을 대시보드에서 확인하고 임계값 기반 알림으로 운영 상태 변화를 파악합니다.", ["서비스 대시보드와 사용자 정의 대시보드로 필요한 지표를 확인합니다.", "알림 조건과 수신 대상을 서비스 중요도에 맞게 설정합니다.", "ServiceWatch Agent 또는 API를 활용한 사용자 정의 메트릭과 로그 수집을 검토합니다.", "로그 보관 기간과 수집량에 따른 비용을 확인합니다."]),
   article("prometheus", "Observability", "Prometheus", "시계열 메트릭을 수집하고 규칙 기반 알림에 활용하는 모니터링 시스템입니다.", ["Prometheus", "Metric", "Alert", "Time Series"], "서버와 애플리케이션의 수치형 상태를 수집해 추세와 이상 징후를 파악합니다.", ["서비스·인프라 관점의 메트릭을 구분해 수집합니다.", "알림 조건은 노이즈를 줄일 수 있게 임계값과 지속 시간을 조정합니다."]),
   article("grafana", "Observability", "Grafana", "메트릭과 로그를 대시보드로 시각화하고 탐색하는 도구입니다.", ["Grafana", "Dashboard", "Visualization", "Alert"], "Prometheus와 Loki 등의 데이터를 한 화면에서 비교하고 운영 현황을 확인합니다.", ["사용자 서비스 지표와 인프라 지표를 분리한 대시보드를 구성합니다.", "장애 대응 시 필요한 쿼리와 패널을 미리 정리합니다."]),
   article("loki", "Observability", "Loki", "애플리케이션과 인프라 로그를 중앙화해 조회·분석하는 로그 저장소입니다.", ["Loki", "Log", "LogQL", "Centralized Logging"], "여러 서버와 컨테이너에서 발생한 로그를 한곳에서 탐색합니다.", ["라벨 설계를 통해 서비스·환경·인스턴스 기준으로 로그를 구분합니다.", "과도한 라벨 카디널리티와 보관 비용을 함께 관리합니다."]),
@@ -352,6 +379,21 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
 ];
 
 export const scpServiceContexts: Record<string, ScpServiceContext> = {
+  "virtual-server": { description: "SCP Virtual Server는 가상 서버를 제공하는 Compute 상품입니다.", bullets: ["서버 유형과 이미지를 워크로드 요구사항에 맞게 선택합니다.", "생성 전 리전별 제공 사양을 확인합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/sub/assets/pdf/en/WA_WhitePaper_04_PerformanceEfficiency_en.pdf" },
+  "gpu-server": { description: "SCP는 GPU Server와 AI 가속 컴퓨팅 상품을 안내합니다.", bullets: ["현재 상품 안내에서 Accelerated Server는 GPU 또는 NPU 기반 가상 서버로 소개됩니다.", "가속기 종류와 리전별 지원 사양을 확인합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/services/compute/acceleratedServer.html" },
+  "bare-metal-server": { description: "SCP Bare Metal Server는 가상화 없이 물리적으로 분리된 서버 자원을 제공합니다.", bullets: ["제공 사양과 기능은 리전에 따라 다를 수 있습니다.", "필요한 자원과 생성 가능 여부를 사전에 확인합니다."], referenceUrl: "https://www.samsungsds.com/en/compute-baremetal/baremetal.html" },
+  "container-registry": { description: "SCP Container Registry는 컨테이너 이미지와 OCI 아티팩트의 저장 및 관리 기능을 제공합니다.", bullets: ["Registry와 Repository의 접근 권한을 관리합니다.", "이미지 Push·Pull과 태그 관리, 이미지 취약점 점검에 활용합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/sub/assets/pdf/en/SDS_Technical_Guide_Deployment_configuration_of_Container_Registry_Image_v1.0_en.pdf" },
+  "service-watch": {
+    description: "ServiceWatch는 SCP 자원의 메트릭과 로그, 이벤트를 수집하고 대시보드 및 알림을 제공합니다.",
+    bullets: ["자원 메트릭과 사용자 정의 메트릭을 시각화합니다.", "임계값 기반 알림과 자원 변경 이벤트 알림을 설정할 수 있습니다.", "로그는 로그 그룹으로 관리하며 보관 정책을 설정할 수 있습니다."],
+    referenceUrl: "https://cloud.samsungsds.com/serviceportal/services/management/serviceWatch.html",
+  },
+  ...Object.fromEntries([
+    ["ddos-protection", "https://www.samsungsds.com/en/security-ddos/ddos.html"],
+    ["ips", "https://www.samsungsds.com/ap/security-ips/ips.html"],
+    ["waf", "https://www.samsungsds.com/en/security-waf/waf.html"],
+    ...["secured-firewall", "secured-vpn", "certificate-manager", "key-management", "secrets-manager", "secret-vault", "singleid", "config-inspection", "log-transmission", "fpms", "endpoint-security-suite"].map((id) => [id, "https://cloud.samsungsds.com/"]),
+  ].map(([id, referenceUrl]) => [id, { description: "Samsung Cloud Platform 보안 상품 안내를 참고했습니다.", bullets: ["상품의 제공 리전과 세부 기능은 사용 환경의 공식 안내에서 확인합니다."], referenceUrl }])),
   vpc: {
     description: "SCP의 VPC는 고객 전용의 논리적으로 분리된 사설 네트워크 공간입니다. 일반적인 클라우드 VPC 개념과 유사하지만, SCP는 General·VPC Endpoint·Local Subnet을 구분해 제공합니다.",
     bullets: ["General Subnet은 Public 또는 Private 용도로 구성할 수 있습니다.", "Local Subnet은 VPC 안의 서버 간 직접 통신만 허용하는 용도입니다.", "NAT Gateway는 SCP에서 General 타입 Subnet에 생성하며, 공인 IP NAT가 없는 Virtual Server의 아웃바운드 인터넷 접근을 위한 대표 공인 IP 매핑 기능을 제공합니다."],

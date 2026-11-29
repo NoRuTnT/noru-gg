@@ -48,11 +48,8 @@ const partyMenuItems: { value: PartyManagementTab; label: string; description: s
   },
 ];
 
-function App() {
+function PartyDataLoader() {
   const {
-    activePrimaryTab,
-    setActivePrimaryTab,
-    setActivePartyManagementTab,
     setIsUsingMockData,
   } = useAppStore();
   const {
@@ -76,8 +73,6 @@ function App() {
     isLoading: dungeonsLoading,
     error: dungeonsError,
   } = useDungeonStore();
-  const [isScrolled, setIsScrolled] = useState(false);
-
   useEffect(() => {
     const fetchInitialData = async () => {
       await Promise.all([fetchCharacterStore(), fetchPartyStore(), fetchDungeonStore()]);
@@ -113,6 +108,18 @@ function App() {
     if (dungeonsError && dungeons.length > 0) toast("던전 일부를 불러오지 못했습니다.");
   }, [characters, parties, dungeons, charactersError, partiesError, dungeonsError]);
 
+  const isLoading = charactersLoading || partiesLoading || dungeonsLoading;
+
+  return <>
+    {isLoading ? <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#382414]/40"><div className="flex items-center gap-3 rounded-full bg-white px-5 py-3 shadow-lg"><Loader2 className="h-5 w-5 animate-spin text-[#a86821]" /><span className="text-sm font-medium text-[#5e4328]">데이터를 불러오는 중입니다.</span></div></div> : null}
+    <PartyManagementPage />
+  </>;
+}
+
+function App() {
+  const { activePrimaryTab, setActivePrimaryTab, setActivePartyManagementTab } = useAppStore();
+  const [isScrolled, setIsScrolled] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 18);
@@ -147,8 +154,6 @@ function App() {
     };
   }, [setActivePrimaryTab]);
 
-  const isLoading = charactersLoading || partiesLoading || dungeonsLoading;
-
   const moveToPartyManagement = (tab: PartyManagementTab) => {
     navigateToPrimaryTab("party-management");
     setActivePartyManagementTab(tab);
@@ -163,7 +168,7 @@ function App() {
       case "log-analysis":
         return <LogAnalysisPage />;
       case "party-management":
-        return <AdminAccessGate><PartyManagementPage /></AdminAccessGate>;
+        return <AdminAccessGate><PartyDataLoader /></AdminAccessGate>;
       case "main":
       default:
         return <MainPage />;
@@ -173,15 +178,6 @@ function App() {
   return (
     <DndProvider backend={HTML5Backend}>
       <div className="min-h-screen bg-[linear-gradient(180deg,_#fff8eb_0%,_#f2e2bd_100%)] text-[#3f2b1a]">
-        {isLoading ? (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#382414]/40">
-            <div className="flex items-center gap-3 rounded-full bg-white px-5 py-3 shadow-lg">
-              <Loader2 className="h-5 w-5 animate-spin text-[#a86821]" />
-              <span className="text-sm font-medium text-[#5e4328]">데이터를 불러오는 중입니다.</span>
-            </div>
-          </div>
-        ) : null}
-
         <header className="sticky top-0 z-30">
           <div
             className={`w-full transition-all duration-300 ${
@@ -218,7 +214,7 @@ function App() {
                   <a
                     href={primaryTabPaths["party-management"]}
                     onClick={(event) => { event.preventDefault(); moveToPartyManagement("overview"); }}
-                    className={`border-b pb-2 transition ${
+                    className={`block border-b pb-2 transition ${
                       activePrimaryTab === "party-management"
                         ? "border-[#6a4a28] text-[#3f2b1a]"
                         : "border-transparent hover:border-[#d2b17a] hover:text-[#5f4124]"

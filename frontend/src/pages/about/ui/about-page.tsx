@@ -11,9 +11,10 @@ const sections = [
 리버스아이티
 Samsung Cloud Platform 기술지원
 
-제한된 환경에서 축적한 문제 해결 역량
 외부망과 분리되어 AI 활용이 제한된 환경에서 정부·금융권·삼성 관계사·외부 고객의 다양한 기술 이슈를 지원했습니다. 정형화된 답을 적용하기보다 증상을 관찰하고 가능한 원인을 단계별로 검증하며 문제의 범위를 좁혀 해결해 왔습니다. 이 과정에서 네트워크, 클라우드 인프라, DataOps 등 여러 영역을 함께 살펴야 했고, 자연스럽게 폭넓은 기술 기반과 도메인 간 연결 역량을 쌓았습니다.
 AI에 의존하지 않고 축적한 문제 해결 경험과 폭넓은 도메인 지식은 오히려 AI를 더 정확하게 활용할 수 있는 기반이 되었습니다. AI의 성능이 높아질수록 중요한 것은 단순히 답을 얻는 방법보다 문제의 구조를 이해하고 적절한 아키텍처를 설계하는 역량이라고 생각합니다. 여러 기술 영역을 연결해 설계할 수 있는 기반 지식을 바탕으로, AI를 구현과 검증의 속도를 높이는 도구로 활용하고 있습니다.
+클라우드 기술지원 업무를 수행하며 고객의 문제를 정확히 이해하고, 재현과 검증을 통해 원인을 파악하는 역량을 길렀습니다. TAM 업무에서는 고객의 인프라 구성과 오류 발생 조건을 확인한 뒤 유사한 테스트 환경을 직접 구축해 증상을 재현했습니다. 네트워크 경로, 보안 정책, 서비스 설정을 변경하며 반복적으로 검증하고, 분석 결과를 팀원들과 공유해 후속 대응에 활용했습니다.
+반복적인 내부 업무 문서 정리 과정을 Python 스크립트로 자동화해, 일관된 결과물을 손쉽게 만들 수 있도록 개선하고 실무에 활용하고 있습니다.
 
 스스로 학습한 내용을 기록하며 쌓아온 지식
 Samsung Cloud Platform의 구조와 상품을 학습하며 개념과 사용 사례를 꾸준히 기록하고 있습니다. 학습 내용을 다시 정리하고 공유하는 과정으로 이해를 깊게 만들고, 실무에서 필요한 지식을 체계적으로 확장하고 있습니다.
@@ -77,10 +78,12 @@ Backend리더 포지션으로 다양한 돌발상황에 대처하며 기한내�
     title: "■ Awards / Certificates.",
     content: `2024.02     삼성청년sw아카데미 공통프로젝트 우수상
 NAVER Cloud Platform Certified Associate
+NAVER Cloud Platform Certified Professional Security
 ADsP
 SQLD
 정보처리기사
-리눅스마스터 2급`,
+리눅스마스터 2급
+네트워크관리사 2급`,
   },
   {
     title: "■ Study.",
@@ -291,7 +294,7 @@ Jira를 활용해 작업 단위를 이슈 기반으로 관리하고 우선순위
 const subheadings = new Set([
   "Cloud", "Java", "Infra / DevOps", "Data", "Monitoring", "Git", "Algorithm Study", "ComputerScience Study",
   "삼성청년SW아카데미 10기 - 2023.07 - 2024.06",
-  "AI를 활용할 수 없는 환경에서 키운 문제 해결 역량", "스스로 학습한 내용을 기록하며 쌓아온 지식",
+  "AI를 활용할 수 없는 환경에서 키운 문제 해결 역량", "스스로 학습한 내용을 기록하며 쌓아온 지식", "재현과 검증을 통한 문제 해결", "Python을 활용한 업무 문서 정리 자동화",
   "Overview.", "Project Team.", "Tech Stack.", "Key Points.", "Experience and Learning.", "Growth Points.",
   "Stable Diffusion LoRA 모델 학습 및 서비스 구현", "Kafka 기반 서비스로그 처리",
   "DB 성능 최적화 및 백업 및 복원 검증 경험", "스케쥴링 관리 서비스 개발",
@@ -330,6 +333,30 @@ function tidySpacing(text: string) {
     ["사용자불편", "사용자 불편"], ["배포품질", "배포 품질"], ["반복작업", "반복 작업"], ["초기단계", "초기 단계"],
   ];
   return replacements.reduce((result, [before, after]) => result.split(before).join(after), text);
+}
+
+function CareerContent({ content }: { content: string }) {
+  const [meta, responsibilities, learning] = content.split(/\n\s*\n/);
+  const [period, company, role] = meta.split("\n");
+  const [learningTitle, ...learningLines] = learning.split("\n");
+
+  return <div>
+    <p className="text-lg font-bold leading-7 text-[#8a6233]">{period}</p>
+    <p className="text-2xl font-bold leading-8 text-[#3f2b1a]">{company}</p>
+    <p className="mt-2 text-lg font-semibold leading-7 text-[#704920]">{role}</p>
+    <ul className="mt-4 space-y-4">
+      {responsibilities.split("\n").map((entry) => {
+        return <li key={entry} className="flex gap-3 text-[15px] leading-7 text-[#59452f]">
+          <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b77a2d]" />
+          <p>{entry}</p>
+        </li>;
+      })}
+    </ul>
+    <div className="mt-6">
+      <h3 className="text-lg font-bold text-[#3f2b1a]">{learningTitle}</h3>
+      {learningLines.map((line) => <p key={line} className="mt-3 text-[15px] leading-7 text-[#59452f]">{renderLinkedText(line)}</p>)}
+    </div>
+  </div>;
 }
 
 function FormattedContent({ content, linkKnowledge = false }: { content: string; linkKnowledge?: boolean }) {
@@ -434,7 +461,7 @@ kafka한국사용자모임활동, Geeknews 구독을 통해 지속적으로 기�
         </div>
       </section>
 
-      {sections.map((section) => <section key={section.title} className="rounded-[30px] border border-[#e7d5b2] bg-[#fffaf0] p-7 md:p-10"><h2 className="text-3xl font-bold text-[#3f2b1a]">{section.title}</h2><div className="mt-7"><FormattedContent content={section.content} linkKnowledge={section.title === "■ Tech Stack."} /></div></section>)}
+      {sections.map((section) => <section key={section.title} className="rounded-[30px] border border-[#e7d5b2] bg-[#fffaf0] p-7 md:p-10"><h2 className="text-3xl font-bold text-[#3f2b1a]">{section.title}</h2><div className="mt-7">{section.title === "■ Career." ? <CareerContent content={section.content} /> : <FormattedContent content={section.content} linkKnowledge={section.title === "■ Tech Stack."} />}</div></section>)}
 
       <section><h2 className="mb-6 text-4xl font-bold text-[#3f2b1a]">■ Project.</h2><div className="space-y-5">{projects.map((project, index) => {
         const projectLinks = normalizeLines(project.content).filter((line) => /https?:\/\//.test(line));

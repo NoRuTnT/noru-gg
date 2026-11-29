@@ -36,7 +36,6 @@ export const usePartyStore = create<PartyStore>((set, get) => ({
 
         try {
             const parties= await getParties()
-            console.log("Fetched parties:", parties)
 
             if (JSON.stringify(prevParties) !== JSON.stringify(parties)) {
                 set({ parties }); // 데이터가 달라졌을 때만 상태 업데이트

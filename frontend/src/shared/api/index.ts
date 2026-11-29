@@ -1,4 +1,4 @@
-import { env } from "@/shared/config/env"
+﻿import { env } from "@/shared/config/env"
 import type {Character, Party, Dungeon, PartyRequestDTO} from "@/shared/types/domain"
 
 interface McpToolCallResponse {
@@ -107,7 +107,6 @@ export async function refreshCharacterInfo(serverId: string, characterId: string
 
 
 export const getCharacterSpringApi= async (characterName: string) => {
-    console.log("캐릭터이름:", characterName)
     const response = await fetch(`${env.apiBaseUrl}/character/detail?characterName=${characterName}`, {
         method: "GET",
         headers: {
@@ -117,7 +116,6 @@ export const getCharacterSpringApi= async (characterName: string) => {
     })
 
     if (response.status === 400) {
-        console.log("캐릭터가 존재하지 않습니다.")
         return null
     }
 

@@ -214,7 +214,7 @@ function App() {
                   <a
                     href={primaryTabPaths["party-management"]}
                     onClick={(event) => { event.preventDefault(); moveToPartyManagement("overview"); }}
-                    className={`border-b pb-2 transition ${
+                    className={`block border-b pb-2 transition ${
                       activePrimaryTab === "party-management"
                         ? "border-[#6a4a28] text-[#3f2b1a]"
                         : "border-transparent hover:border-[#d2b17a] hover:text-[#5f4124]"

@@ -27,6 +27,7 @@ Samsung Cloud Platform의 구조와 상품을 학습하며 개념과 사용 사�
 (Storage) Block Storage, File Storage, Object Storage, Backup의 특성과 용도를 이해하며 여러 VPC와 Multi-AZ 환경에서 데이터 저장소를 구성할 수 있습니다.
 (Database) Replica와 Active-Standby 구조를 활용해 고가용성(HA), 재해 복구(DR), 백업 환경을 구성할 수 있으며 장애 발생 시 점검과 복구 방법을 이해하고 있습니다.
 (Kubernetes) Kubernetes Engine으로 클러스터를 구성하고 서비스 YAML을 작성하여 LoadBalancer 타입의 서비스 노출 구조를 설정할 수 있습니다.
+(Security) SSL 가시화·IPS·WAF·Secured VPN의 역할과 보안 장비 간 트래픽 흐름을 이해하고 있으며, TAM으로서 통신 장애가 발생하면 장비별 정책과 로그를 확인해 문제 구간을 좁힐 수 있습니다.
 (Terraform) Terraform Registry의 Samsung Cloud Platform Provider를 활용해 Terraform 파일을 구성하고 IaC 방식으로 클라우드 자원을 생성할 수 있습니다.
 
 Java
@@ -45,7 +46,7 @@ MCP 서버를 구축해 메신저의 하루 대화 내용을 ClickHouse에서 �
 
 Data
    (Kafka, Kafka Connect, FastApi, MySQL, ClickHouse, Redis)
-사용자 10~20명이 사용하는 서비스 환경에서 월 2만건 수준의 서비스로그를 처리했습니다. 데이터를 안정적으로 처리하기 위해 Kafka와 KafkaConnect 기반 파이프라인을 설계하고 예상 TPS를 기준으로 파티션을 구성했습니다.
+사용자 10~20명이 사용하는 서비스 환경에서 월 2만건 수준의 서비스로그를 처리했습니다. 데이터를 안정적으로 처리하기 위해 Kafka와 Kafka Connect 기반 파이프라인을 설계하고 예상 TPS를 기준으로 파티션을 구성했습니다.
 트랜잭션 처리를 담당하는 MySQL과 로그조회 및 분석에 특화된 ClickHouse를 분리하여 사용함으로써 서비스데이터와 로그데이터를 목적에 맞게 관리할 수 있는 구조를 구성했습니다.
 
 Monitoring

@@ -1,11 +1,23 @@
-﻿export interface KnowledgeBaseArticle {
+﻿import { scpStudyGuides } from "./scp-study-guides";
+
+interface StudySection {
+  title: string;
+  description: string;
+  bullets: string[];
+}
+
+export interface StudyGuide {
+  sections: StudySection[];
+  references?: { title: string; url: string }[];
+}
+
+export interface KnowledgeBaseArticle extends StudyGuide {
   id: string;
   category: "Compute" | "Networking" | "Security" | "Storage" | "Database" | "Container" | "DevOps" | "Data" | "Observability" | "Backend";
   title: string;
   description: string;
   keywords: string[];
   parentId?: string;
-  sections: { title: string; description: string; bullets: string[] }[];
 }
 
 export interface ScpServiceContext {
@@ -14,11 +26,36 @@ export interface ScpServiceContext {
   referenceUrl: string;
 }
 
-export const knowledgeExperienceLinks: Record<string, { title: string; url: string; description: string }> = {
+export const knowledgeExperienceLinks: Partial<Record<string, { title: string; url: string; description: string }>> = {
+  vpn: {
+    title: "SCP v1과 v2 간 VPN 터널 구성 실습",
+    url: "https://velog.io/@moonabcd/SCP-Network-VPN-%EC%8B%A4%EC%8A%B5-1-SCP-v1%EA%B3%BC-v2-%EA%B0%84-VPN-Tunnel-%EA%B5%AC%EC%84%B1",
+    description: "SCP v1과 v2 환경을 VPN 터널로 연결한 실습 기록입니다.",
+  },
   backup: {
     title: "Agent 방식 Virtual Server 백업 구성 실습",
     url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformStorage-%EC%8B%A4%EC%8A%B5-Agent-%EB%B0%A9%EC%8B%9D%EC%9C%BC%EB%A1%9C-Virtual-Server-%EB%B0%B1%EC%97%85-%EA%B5%AC%EC%84%B1%ED%95%98%EA%B8%B0",
     description: "SCP Backup에서 Agent를 이용해 Virtual Server 백업을 구성한 실습 경험입니다.",
+  },
+  terraform: {
+    title: "Terraform 설치와 Provider 설정, VPC 생성 실습",
+    url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformTerraform-%EC%8B%A4%EC%8A%B5-Terraform-%EC%84%A4%EC%B9%98-Provider-%EC%84%A4%EC%A0%95-VPC-%EC%83%9D%EC%84%B1",
+    description: "Terraform과 SCP Provider를 설정해 VPC를 생성한 실습 기록입니다.",
+  },
+  kubernetes: {
+    title: "SCP Kubernetes 클러스터 kubectl 접속 실습",
+    url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformContainer-Kubernetes-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-2",
+    description: "kubectl로 SCP Kubernetes 클러스터에 접속해 동작을 확인한 실습 기록입니다.",
+  },
+  "vpc-peering": {
+    title: "VPC Peering으로 리전 간 통신 테스트",
+    url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformNetwork-%EC%8B%A4%EC%8A%B5-VPC-Peering%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC-%EB%8B%A4%EB%A5%B8-%EB%A6%AC%EC%A0%84%EA%B0%84-%ED%86%B5%EC%8B%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0",
+    description: "VPC Peering을 구성해 서로 다른 리전의 자원 간 통신을 확인한 실습 기록입니다.",
+  },
+  "load-balancer": {
+    title: "Load Balancer 생성과 트래픽 분산 테스트",
+    url: "https://velog.io/@moonabcd/Samsung-Cloud-PlatformNetwork-%EC%8B%A4%EC%8A%B5-Load-Balancer-%EC%83%9D%EC%84%B1%ED%95%98%EA%B3%A0-%ED%8A%B8%EB%9E%98%ED%94%BD-%EB%B6%84%EC%82%B0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0",
+    description: "Load Balancer를 구성하고 요청이 여러 서버에 분산되는지 확인한 실습 기록입니다.",
   },
 };
 
@@ -232,11 +269,11 @@ const articleDetails: Record<string, ArticleDetail> = {
     designBullets: ["Key를 사용해 같은 업무 식별자의 Event가 같은 Partition에 가도록 설계합니다.", "At-least-once 환경에서는 중복 처리에 안전한 Idempotent Consumer를 구현합니다.", "Consumer Lag, Under-replicated Partition, Disk 사용량, Produce·Fetch 지연을 핵심 지표로 관찰합니다."]
   },
   "kafka-connect": {
-    overviewBullets: ["Kafka Connect는 Kafka와 외부 시스템 사이의 데이터 수집·적재 작업을 Connector 설정으로 표준화하는 Framework입니다.", "Source Connector는 외부 데이터를 Kafka로 가져오고 Sink Connector는 Kafka Event를 DB·Search·Object Storage 등으로 내보냅니다.", "애플리케이션마다 반복적인 Polling·Batch·Offset 코드를 직접 구현하는 부담을 줄입니다."],
-    operationDescription: "Connector가 작업을 Task로 나누고 Worker가 실행합니다. Distributed Mode에서는 여러 Worker가 Connector와 Task를 분산하며 설정·Offset·상태를 내부 Topic에 저장합니다.",
-    operationBullets: ["Converter는 Kafka Record와 JSON·Avro·String 같은 외부 표현 사이를 변환합니다.", "Single Message Transform은 간단한 필드 변경과 필터링을 수행하지만 복잡한 업무 변환에는 적합하지 않습니다.", "Error Tolerance와 Dead Letter Queue는 변환 또는 적재 실패가 전체 Pipeline을 중단할지 결정합니다."],
-    designDescription: "Connector가 보장하는 전달 의미와 대상 시스템의 Upsert·Transaction 지원을 함께 이해해야 중복과 유실을 제어할 수 있습니다.",
-    designBullets: ["Schema 변경 시 Producer, Converter, Sink Table의 호환성을 검증합니다.", "재시도 불가능한 Record는 DLQ로 격리하고 원인 수정 후 재처리할 절차를 둡니다.", "Task 수를 무작정 늘리기보다 Source Partition과 Sink 처리량, 외부 API 한도를 기준으로 조정합니다."]
+    overviewBullets: ["Source Connector는 외부 데이터를 Kafka로 가져오고, Sink Connector는 Kafka의 이벤트를 데이터베이스나 Object Storage 같은 외부 시스템으로 전달합니다.", "Apache Kafka Connect는 작업 실행과 상태 관리를 제공하며 각 시스템별 읽기·쓰기 동작은 Connector 플러그인이 구현합니다."],
+    operationDescription: "Connector 인스턴스는 데이터 연결을 정의하고 Task의 작업 설정을 생성합니다. Worker는 Connector와 Task가 실행되는 프로세스입니다.",
+    operationBullets: ["Worker 설정에는 브로커 주소, 기본 Converter와 플러그인 경로를 정의합니다.", "Connector 설정에는 고유 이름, connector.class, tasks.max와 데이터 원본 또는 대상 정보를 둡니다.", "Sink는 topics 또는 topics.regex로 읽을 Kafka 토픽을 지정합니다."],
+    designDescription: "작은 테스트 데이터로 원본에서 대상까지 흐름을 확인한 뒤 장애 복구와 스키마 변경을 검증합니다.",
+    designBullets: ["키와 값의 직렬화 형식, 토픽 파티션 기준, 대상 테이블의 키를 문서화합니다.", "필드를 추가하거나 타입을 변경할 때 Producer, Converter, Sink와 대상 테이블의 호환성을 확인합니다.", "DLQ를 지원하는 Sink에서는 오류 격리와 원인 수정 후 재처리 정책을 함께 설계합니다."]
   },
   fastapi: {
     overviewBullets: ["FastAPI는 Python Type Hint와 ASGI를 기반으로 API를 작성하는 Web Framework입니다.", "Pydantic Model을 사용해 Request·Response Data를 검증하고 OpenAPI 문서를 자동 생성합니다.", "비동기 I/O가 많은 API와 Data·AI Service의 얇은 HTTP 계층에 자주 사용됩니다."],
@@ -296,20 +333,54 @@ const articleDetails: Record<string, ArticleDetail> = {
   },
 };
 
+const studyGuides: Partial<Record<string, StudyGuide>> = {
+  ...scpStudyGuides,
+  "kafka-connect": {
+    sections: [
+      {
+        title: "Source와 Sink의 데이터 흐름",
+        description: "예를 들어 데이터베이스 변경 이벤트를 Source Task가 읽어 Kafka 토픽에 기록하면, Sink Task가 그 토픽을 읽어 분석 저장소에 적재할 수 있습니다.",
+        bullets: [
+          "Source에서는 외부 레코드 → Connect 레코드 → SMT → 직렬화 → Kafka 순으로 흐릅니다. Sink에서는 Kafka → 역직렬화 → SMT → Sink Task 순으로 흐릅니다.",
+          "Source 오프셋은 원본 시스템에서의 읽기 위치를, Sink 오프셋은 Kafka 파티션에서의 소비 위치를 뜻합니다.",
+          "Converter는 키와 값의 직렬화 형식을, SMT는 개별 레코드의 단순한 변경을 담당합니다. 조인이나 집계가 필요하면 별도 처리 계층을 둡니다.",
+        ],
+      },
+      {
+        title: "Worker 운영과 재처리",
+        description: "Standalone은 Worker 한 개로 동작하며 Source 오프셋을 로컬 파일에 보관할 수 있습니다. Distributed는 같은 그룹의 Worker가 Task를 분담하고 내부 Kafka 토픽에 설정과 오프셋, 상태를 보관합니다.",
+        bullets: [
+          "분산 모드에서는 같은 Connector 플러그인이 각 Worker에 설치돼 있어야 합니다. 내부 토픽은 compaction과 적절한 복제 수준을 적용합니다.",
+          "tasks.max는 Task 수의 상한입니다. 원본 데이터 분할 방식, Kafka 파티션 수와 대상 시스템의 쓰기 한도를 함께 고려합니다.",
+          "장애 시 REST API로 Connector와 Task 상태를 각각 확인하고, Worker 로그와 Sink 지연 및 적재량을 대조합니다.",
+          "재시작 시 같은 레코드가 처리될 수 있으므로 이벤트 식별자나 Upsert 정책을 정합니다. Exactly-once 및 DLQ 지원 범위는 사용하는 Connector와 실행 모드에 따라 확인합니다.",
+        ],
+      },
+    ],
+    references: [
+      { title: "Apache Kafka Connect 사용자 가이드", url: "https://kafka.apache.org/44/kafka-connect/user-guide/" },
+      { title: "Apache Kafka Connector 개발 가이드", url: "https://kafka.apache.org/44/kafka-connect/connector-development-guide/" },
+      { title: "삼성SDS Kafka Connect 분산 모드 구성 가이드", url: "https://cloud.samsungsds.com/serviceportal/sub/assets/pdf/en/SDS_Technical_Guide_Configuring_Kafka_Connect_in_Distributed_Mode_v1.0_en.pdf#page=4" },
+    ],
+  },
+};
+
 const article = (id: string, category: KnowledgeBaseArticle["category"], title: string, description: string, keywords: string[], usage: string, practices: string[], parentId?: string): KnowledgeBaseArticle => {
   const detail = articleDetails[id];
   const prerequisite = scpPrerequisites[id];
+  const guide = studyGuides[id];
 
   return {
-    id, category, title, description, keywords, parentId,
+    id, category, title, description, keywords, parentId, references: guide?.references,
     sections: [
-      { title: "개요", description, bullets: detail?.overviewBullets ?? ["이 기술이 해결하는 문제와 적용 범위를 확인합니다."] },
+      ...(detail ? [{ title: "개요", description, bullets: detail.overviewBullets }] : []),
       { title: "핵심 구성 요소", description: usage, bullets: practices },
       ...(detail ? [
         { title: "동작 방식", description: detail.operationDescription, bullets: detail.operationBullets },
         { title: "활용과 설계 포인트", description: detail.designDescription, bullets: detail.designBullets },
       ] : []),
       ...(prerequisite ? [{ title: "SCP 공식 선행 서비스", description: prerequisite.description, bullets: prerequisite.bullets }] : []),
+      ...(guide?.sections ?? []),
     ],
   };
 };
@@ -319,10 +390,11 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
   article("gpu-server", "Compute", "GPU Server (Accelerated Server)", "GPU 등 가속기를 활용하는 고성능 가상 컴퓨팅 서버입니다. SCP의 현재 상품 안내에서는 Accelerated Server라는 이름도 사용합니다.", ["GPU Server", "Accelerated Server", "GPU", "NPU", "AI"], "AI 모델 학습·추론이나 대규모 병렬 연산에 필요한 가속 컴퓨팅 환경을 구성합니다.", ["워크로드에 맞는 가속기 종류와 메모리, 드라이버 및 소프트웨어 호환성을 확인합니다.", "실무 경험: GPU 자원은 콘솔에서 즉시 생성해 사용할 수 있는 경우만 있는 것은 아니며, 사용을 위해 자원 확보와 생성 가능 여부를 사전에 협의한 경험이 있습니다.", "리전·사양별 가용 자원과 제공 절차는 사용 전에 확인합니다."]),
   article("bare-metal-server", "Compute", "Bare Metal Server", "가상화 계층 없이 물리 서버의 컴퓨팅 자원을 독립적으로 제공하는 서비스입니다.", ["Bare Metal Server", "Baremetal", "물리 서버", "전용 서버"], "물리 자원 분리 또는 높은 컴퓨팅 성능이 필요한 워크로드를 운영합니다.", ["운영체제, 네트워크, 추가 스토리지와 서버 사양을 함께 검토합니다.", "실무 경험: Bare Metal 자원은 콘솔에서 즉시 생성해 사용할 수 있는 경우만 있는 것은 아니며, 사용을 위해 자원 확보와 생성 가능 여부를 사전에 협의한 경험이 있습니다.", "제공 리전과 사양, 실제 할당 절차를 미리 확인합니다."]),
   article("ddos-protection", "Security", "DDoS Protection", "대량의 네트워크 트래픽 공격을 탐지하고 차단해 서비스 가용성을 보호하는 보안 상품입니다.", ["DDoS", "디도스 탐지", "가용성"], "대량 유입 트래픽으로 인한 서비스 장애를 완화합니다.", ["공격 탐지 알림과 이벤트 보고서를 확인합니다.", "정상 트래픽에 영향을 주지 않도록 탐지 결과를 분석합니다."]),
+  article("ssl-visibility", "Security", "SSL 가시화 (SSL Visibility)", "TLS로 암호화된 트래픽을 보안 장비가 검사할 수 있도록 복호화하는 서비스입니다.", ["SSL 가시화", "SSL Visibility", "TLS", "HTTPS", "복호화"], "TLS 처리 지점과 검사 장비의 연결을 구성합니다.", ["복호화할 서비스와 연결된 인증서를 확인합니다.", "검사 장비의 위치와 평문 트래픽의 경로를 문서화합니다."]),
   article("ips", "Security", "IPS", "네트워크 트래픽에서 알려진 침입 및 공격 패턴을 탐지하고 대응하는 침입방지 서비스입니다.", ["IPS", "침입 탐지", "침입 방지"], "서버와 애플리케이션을 향한 악성 트래픽을 감시합니다.", ["탐지 이벤트와 원본 로그를 분석합니다.", "차단 정책과 오탐 여부를 함께 점검합니다."]),
   article("waf", "Security", "WAF", "HTTP·HTTPS 웹 요청에서 웹 취약점을 노리는 공격을 탐지하고 대응하는 웹 방화벽입니다.", ["WAF", "SQL Injection", "XSS"], "웹 애플리케이션 앞에서 인젝션, XSS 등 웹 공격을 식별합니다.", ["웹 요청을 보호하는 WAF와 네트워크 경계 방화벽의 역할을 구분합니다.", "탐지 정책 변경 후 정상 요청에 대한 영향을 확인합니다."]),
   article("secured-firewall", "Security", "Secured Firewall", "클라우드 네트워크 경계에서 트래픽 접근을 제어하는 보안 서비스입니다.", ["Secured Firewall", "방화벽", "접근 제어"], "네트워크 흐름에 필요한 허용 정책을 적용합니다.", ["출발지, 목적지, 포트와 프로토콜을 최소한으로 허용합니다.", "실무 경험: kr-south 리전에서 통신을 위해 기술지원을 통한 방화벽 정책 해제가 필요한 사례가 있었습니다. 실제 절차는 구성과 정책에 따라 확인합니다."]),
-  article("secured-vpn", "Security", "Secured VPN", "고객 네트워크와 Samsung Cloud Platform을 암호화된 가상 네트워크로 연결하는 보안 상품입니다.", ["Secured VPN", "암호화", "원격 연결"], "외부 네트워크에서 클라우드 환경에 안전하게 연결합니다.", ["접근 대상과 사용자의 권한을 최소화합니다.", "연결 정책과 라우팅, 방화벽 허용 여부를 함께 확인합니다."]),
+  article("secured-vpn", "Security", "Secured VPN", "고객 네트워크와 Samsung Cloud Platform을 암호화된 가상 전용망으로 연결하는 보안 상품입니다.", ["Secured VPN", "SecuredVPN", "IPsec", "IKE", "NAT-T"], "양측 VPN 장비를 연결하고 터널로 전달할 업무 트래픽의 범위를 정의합니다.", ["터널을 구성하기 전에 피어 주소와 보호할 내부 대역을 정리합니다.", "VPN 장비와 함께 양방향 라우트 및 방화벽 정책을 검토합니다."]),
   article("certificate-manager", "Security", "Certificate Manager", "SSL/TLS 인증서를 등록하고 통합 관리하는 서비스입니다.", ["인증서", "TLS", "SSL"], "서비스의 암호화 통신에 사용할 인증서를 관리합니다.", ["만료일과 갱신 절차를 관리합니다.", "인증서에 연결된 서비스의 교체 영향을 확인합니다."]),
   article("key-management", "Security", "Key Management Service", "암호화 키를 생성하고 안전하게 관리하는 서비스입니다.", ["KMS", "암호화 키"], "데이터 암호화에 필요한 키의 접근과 수명 주기를 관리합니다.", ["키 사용 권한을 최소화하고 접근을 감사합니다.", "키 교체와 복구 정책을 마련합니다."]),
   article("secrets-manager", "Security", "Secrets Manager", "민감한 정보를 암호화해 관리하는 서비스입니다.", ["Secrets Manager", "비밀 정보"], "애플리케이션의 자격 증명 등 민감한 정보를 관리합니다.", ["소스 코드에 비밀 값을 저장하지 않습니다.", "접근 권한과 교체 주기를 관리합니다."]),
@@ -379,21 +451,15 @@ export const knowledgeBaseArticles: KnowledgeBaseArticle[] = [
 ];
 
 export const scpServiceContexts: Record<string, ScpServiceContext> = {
-  "virtual-server": { description: "SCP Virtual Server는 가상 서버를 제공하는 Compute 상품입니다.", bullets: ["서버 유형과 이미지를 워크로드 요구사항에 맞게 선택합니다.", "생성 전 리전별 제공 사양을 확인합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/sub/assets/pdf/en/WA_WhitePaper_04_PerformanceEfficiency_en.pdf" },
-  "gpu-server": { description: "SCP는 GPU Server와 AI 가속 컴퓨팅 상품을 안내합니다.", bullets: ["현재 상품 안내에서 Accelerated Server는 GPU 또는 NPU 기반 가상 서버로 소개됩니다.", "가속기 종류와 리전별 지원 사양을 확인합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/services/compute/acceleratedServer.html" },
-  "bare-metal-server": { description: "SCP Bare Metal Server는 가상화 없이 물리적으로 분리된 서버 자원을 제공합니다.", bullets: ["제공 사양과 기능은 리전에 따라 다를 수 있습니다.", "필요한 자원과 생성 가능 여부를 사전에 확인합니다."], referenceUrl: "https://www.samsungsds.com/en/compute-baremetal/baremetal.html" },
-  "container-registry": { description: "SCP Container Registry는 컨테이너 이미지와 OCI 아티팩트의 저장 및 관리 기능을 제공합니다.", bullets: ["Registry와 Repository의 접근 권한을 관리합니다.", "이미지 Push·Pull과 태그 관리, 이미지 취약점 점검에 활용합니다."], referenceUrl: "https://cloud.samsungsds.com/serviceportal/sub/assets/pdf/en/SDS_Technical_Guide_Deployment_configuration_of_Container_Registry_Image_v1.0_en.pdf" },
+  "virtual-server": { description: "SCP Virtual Server는 가상 서버를 제공하는 Compute 상품입니다.", bullets: ["서버 유형과 이미지를 워크로드 요구사항에 맞게 선택합니다.", "생성 전 리전별 제공 사양을 확인합니다."], referenceUrl: "https://docs.e.samsungsdscloud.com/en/userguide/compute/virtual_server/overview/" },
+  "gpu-server": { description: "SCP는 GPU Server와 AI 가속 컴퓨팅 상품을 안내합니다.", bullets: ["현재 상품 안내에서 Accelerated Server는 GPU 또는 NPU 기반 가상 서버로 소개됩니다.", "가속기 종류와 리전별 지원 사양을 확인합니다."], referenceUrl: "https://docs.e.samsungsdscloud.com/en/userguide/compute/gpu_server/overview/" },
+  "bare-metal-server": { description: "SCP Bare Metal Server는 가상화 없이 물리적으로 분리된 서버 자원을 제공합니다.", bullets: ["제공 사양과 기능은 리전에 따라 다를 수 있습니다.", "필요한 자원과 생성 가능 여부를 사전에 확인합니다."], referenceUrl: "https://docs.e.samsungsdscloud.com/en/userguide/compute/baremetal_server/overview/" },
+  "container-registry": { description: "SCP Container Registry는 컨테이너 이미지와 OCI 아티팩트의 저장 및 관리 기능을 제공합니다.", bullets: ["Registry와 Repository의 접근 권한을 관리합니다.", "이미지 Push·Pull과 태그 관리, 이미지 취약점 점검에 활용합니다."], referenceUrl: "https://docs.e.samsungsdscloud.com/en/userguide/container/container_registry/how_to_guides/" },
   "service-watch": {
     description: "ServiceWatch는 SCP 자원의 메트릭과 로그, 이벤트를 수집하고 대시보드 및 알림을 제공합니다.",
     bullets: ["자원 메트릭과 사용자 정의 메트릭을 시각화합니다.", "임계값 기반 알림과 자원 변경 이벤트 알림을 설정할 수 있습니다.", "로그는 로그 그룹으로 관리하며 보관 정책을 설정할 수 있습니다."],
-    referenceUrl: "https://cloud.samsungsds.com/serviceportal/services/management/serviceWatch.html",
+    referenceUrl: "https://docs.e.samsungsdscloud.com/en/userguide/management/service_watch/overview/",
   },
-  ...Object.fromEntries([
-    ["ddos-protection", "https://www.samsungsds.com/en/security-ddos/ddos.html"],
-    ["ips", "https://www.samsungsds.com/ap/security-ips/ips.html"],
-    ["waf", "https://www.samsungsds.com/en/security-waf/waf.html"],
-    ...["secured-firewall", "secured-vpn", "certificate-manager", "key-management", "secrets-manager", "secret-vault", "singleid", "config-inspection", "log-transmission", "fpms", "endpoint-security-suite"].map((id) => [id, "https://cloud.samsungsds.com/"]),
-  ].map(([id, referenceUrl]) => [id, { description: "Samsung Cloud Platform 보안 상품 안내를 참고했습니다.", bullets: ["상품의 제공 리전과 세부 기능은 사용 환경의 공식 안내에서 확인합니다."], referenceUrl }])),
   vpc: {
     description: "SCP의 VPC는 고객 전용의 논리적으로 분리된 사설 네트워크 공간입니다. 일반적인 클라우드 VPC 개념과 유사하지만, SCP는 General·VPC Endpoint·Local Subnet을 구분해 제공합니다.",
     bullets: ["General Subnet은 Public 또는 Private 용도로 구성할 수 있습니다.", "Local Subnet은 VPC 안의 서버 간 직접 통신만 허용하는 용도입니다.", "NAT Gateway는 SCP에서 General 타입 Subnet에 생성하며, 공인 IP NAT가 없는 Virtual Server의 아웃바운드 인터넷 접근을 위한 대표 공인 IP 매핑 기능을 제공합니다."],
@@ -483,4 +549,4 @@ export const scpServiceContexts: Record<string, ScpServiceContext> = {
 
 export const knowledgeHeadingTargets: Record<string, string> = { Cloud: "vpc", Java: "java", "Infra / DevOps": "terraform", Data: "kafka", Monitoring: "prometheus" };
 
-export const knowledgeKeywordTargets: [string, string][] = [["Samsung Cloud Platform Provider", "terraform"], ["Kubernetes Engine", "kubernetes"], ["Terraform Registry", "terraform"], ["Active-Standby", "mysql"], ["Security Group", "security-group"], ["Internet Gateway", "internet-gateway"], ["NAT Gateway", "nat-gateway"], ["VPC Peering", "vpc-peering"], ["VPC Endpoint", "vpc-endpoint"], ["Load Balancer", "load-balancer"], ["Transit Gateway", "transit-gateway"], ["Local Subnet", "vpc"], ["Block Storage", "block-storage"], ["File Storage", "file-storage"], ["Object Storage", "object-storage"], ["Kafka Connect", "kafka-connect"], ["FastApi", "fastapi"], ["MCP 서버", "mcp-server"], ["ClickHouse", "clickhouse"], ["Prometheus", "prometheus"], ["Grafana", "grafana"], ["Promtail", "promtail"], ["Kubernetes", "kubernetes"], ["LoadBalancer", "load-balancer"], ["Terraform", "terraform"], ["IaC", "terraform"], ["VPC", "vpc"], ["Subnet", "subnet"], ["Firewall", "firewall"], ["VPN", "vpn"], ["Backup", "backup"], ["Replica", "mysql"], ["HA", "mysql"], ["DR", "mysql"], ["Ansible", "ansible"], ["Docker", "docker"], ["Nginx", "nginx"], ["Jenkins", "jenkins"], ["Linux", "linux"], ["LLM", "mcp-server"], ["Kafka", "kafka"], ["MySQL", "mysql"], ["Redis", "redis"], ["Loki", "loki"], ["Java", "java"], ["Junit", "junit"]];
+export const knowledgeKeywordTargets: [string, string][] = [["Samsung Cloud Platform Provider", "terraform"], ["Kubernetes Engine", "kubernetes"], ["Terraform Registry", "terraform"], ["Active-Standby", "mysql"], ["Security Group", "security-group"], ["Internet Gateway", "internet-gateway"], ["NAT Gateway", "nat-gateway"], ["VPC Peering", "vpc-peering"], ["VPC Endpoint", "vpc-endpoint"], ["Load Balancer", "load-balancer"], ["Transit Gateway", "transit-gateway"], ["Local Subnet", "vpc"], ["Block Storage", "block-storage"], ["File Storage", "file-storage"], ["Object Storage", "object-storage"], ["SSL 가시화", "ssl-visibility"], ["SSL Visibility", "ssl-visibility"], ["Secured VPN", "secured-vpn"], ["Secured Firewall", "secured-firewall"], ["IPS", "ips"], ["WAF", "waf"], ["Kafka Connect", "kafka-connect"], ["KafkaConnect", "kafka-connect"], ["FastApi", "fastapi"], ["MCP 서버", "mcp-server"], ["ClickHouse", "clickhouse"], ["Prometheus", "prometheus"], ["Grafana", "grafana"], ["Promtail", "promtail"], ["Kubernetes", "kubernetes"], ["LoadBalancer", "load-balancer"], ["Terraform", "terraform"], ["IaC", "terraform"], ["VPC", "vpc"], ["Subnet", "subnet"], ["Firewall", "firewall"], ["VPN", "vpn"], ["Backup", "backup"], ["Replica", "mysql"], ["HA", "mysql"], ["DR", "mysql"], ["Ansible", "ansible"], ["Docker", "docker"], ["Nginx", "nginx"], ["Jenkins", "jenkins"], ["Linux", "linux"], ["LLM", "mcp-server"], ["Kafka", "kafka"], ["MySQL", "mysql"], ["Redis", "redis"], ["Loki", "loki"], ["Java", "java"], ["Junit", "junit"]];
